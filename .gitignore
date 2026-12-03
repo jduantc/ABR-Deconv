@@ -5,3 +5,4 @@ wandb/
 figs/*.png
 *.pt
 *.mp3
+checkpoints/
