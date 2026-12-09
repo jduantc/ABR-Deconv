@@ -1,0 +1,48 @@
+{
+  "mlp": {
+    "path": "/home/leki/Caltech/Year 4/CS163/ABR-Deconv-publish/Leo/runs/mlp_unet_2m/mlp/lr_2e-04/last.pt",
+    "updates": 2000000,
+    "training_scale_uv": 0.019724719138286887
+  },
+  "unet": {
+    "path": "/home/leki/Caltech/Year 4/CS163/ABR-Deconv-publish/Leo/runs/mlp_unet_2m/unet/lr_4e-04/last.pt",
+    "updates": 2000000,
+    "training_scale_uv": 0.019724719138286887
+  },
+  "sub-exp301": {
+    "trials": {
+      "wizard": 210,
+      "wonderland": 209,
+      "drdolittle": 209
+    },
+    "minutes_per_story": {
+      "wizard": 35.0,
+      "wonderland": 34.8,
+      "drdolittle": 34.8
+    }
+  },
+  "sub-exp302": {
+    "trials": {
+      "wizard": 210,
+      "wonderland": 210,
+      "drdolittle": 210
+    },
+    "minutes_per_story": {
+      "wizard": 35.0,
+      "wonderland": 35.0,
+      "drdolittle": 35.0
+    }
+  },
+  "sub-exp304": {
+    "trials": {
+      "wizard": 210,
+      "wonderland": 210,
+      "drdolittle": 210
+    },
+    "minutes_per_story": {
+      "wizard": 35.0,
+      "wonderland": 35.0,
+      "drdolittle": 35.0
+    }
+  }
+}

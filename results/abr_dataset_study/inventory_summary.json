@@ -1,0 +1,17 @@
+{
+  "1": {
+    "metadata_subjects": 17,
+    "with_eeg": 17,
+    "notes_for_review": 2
+  },
+  "2": {
+    "metadata_subjects": 30,
+    "with_eeg": 30,
+    "notes_for_review": 3
+  },
+  "3": {
+    "metadata_subjects": 15,
+    "with_eeg": 4,
+    "notes_for_review": 0
+  }
+}

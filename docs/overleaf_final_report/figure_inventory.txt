@@ -1,0 +1,34 @@
+Keep this figures directory next to the main .tex file in Overleaf.
+Paste dps_real_data.tex after the existing single-trial paragraph in DPS on Real Data.
+
+Files referenced in the pasted report and included here:
+architecture_curves.pdf
+daps_independent_confirmation.png
+diffusion_noise.pdf
+noise_covariance_examples.png
+noise_gaussianity.png
+noise_temporal_correlation.png
+synthetic_abrs.pdf
+
+Additional available figures:
+background_benchmark.pdf
+diffwave_path.pdf
+heldout_prediction.pdf
+real_reconstructions.pdf
+reference_repeatability.pdf
+synthetic_reconstructions.pdf
+wiener_deconv.png
+
+Still needed from the existing Overleaf project or the original authors:
+full_abr_segment.png
+guidance_sweep_report.pdf
+recovered_eegs.png
+unguided_distrib.png
+zeroed_dps.png
+
+Source notes:
+noise_temporal_correlation.png, noise_covariance_examples.png (first page), and noise_gaussianity.png were exported from data_analysis/eeg_noise_analysis_clean.ipynb at 6b6422f.
+wiener_deconv.png is the Wiener alpha sweep from deconv/abr_deconv_reimplementation.ipynb at 6b6422f. The pasted report references a wiener-deconv label but does not include that figure block.
+daps_independent_confirmation.png was redrawn from the four confirmation means in the pasted report. The plot uses nV instead of microvolts and shows means only.
+
+Guidance addition: dps_guidance_sweep.pdf uses the DiffWave-M validation and test scores in results/eeg_method_comparison. The matching paragraph is dps_guidance.tex.

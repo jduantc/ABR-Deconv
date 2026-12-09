@@ -1,0 +1,63 @@
+subject,experiment,headers,eeg_binaries,notes,requires_review
+sub-exp101,1,1,1,Don't use: NR left (plugged) & right fell out mid-experiment,True
+sub-exp102,1,1,1,,False
+sub-exp103,1,1,1,,False
+sub-exp104,1,1,1,,False
+sub-exp105,1,1,1,,False
+sub-exp106,1,1,1,,False
+sub-exp107,1,1,1,,False
+sub-exp108,1,1,1,,False
+sub-exp109,1,1,1,,False
+sub-exp110,1,1,1,,False
+sub-exp111,1,1,1,,False
+sub-exp112,1,1,1,,False
+sub-exp113,1,1,1,Don't use: wasn't recording for last hour,True
+sub-exp114,1,1,1,,False
+sub-exp115,1,1,1,,False
+sub-exp116,1,1,1,,False
+sub-exp117,1,1,1,,False
+sub-exp201,2,1,1,,False
+sub-exp202,2,1,1,,False
+sub-exp203,2,1,1,,False
+sub-exp204,2,1,1,,False
+sub-exp205,2,1,1,,False
+sub-exp206,2,1,1,Noisy; don't use,True
+sub-exp207,2,1,1,,False
+sub-exp208,2,1,1,Noisy; don't use,True
+sub-exp209,2,1,1,,False
+sub-exp210,2,1,1,,False
+sub-exp211,2,1,1,,False
+sub-exp212,2,1,1,,False
+sub-exp213,2,1,1,,False
+sub-exp214,2,1,1,,False
+sub-exp215,2,1,1,,False
+sub-exp216,2,1,1,,False
+sub-exp217,2,1,1,Noisy; don't use,True
+sub-exp218,2,1,1,,False
+sub-exp219,2,1,1,,False
+sub-exp220,2,1,1,,False
+sub-exp221,2,2,2,,False
+sub-exp222,2,1,1,,False
+sub-exp223,2,1,1,,False
+sub-exp224,2,1,1,,False
+sub-exp225,2,1,1,,False
+sub-exp226,2,1,1,,False
+sub-exp227,2,1,1,,False
+sub-exp228,2,1,1,,False
+sub-exp229,2,1,1,,False
+sub-exp230,2,1,1,,False
+sub-exp301,3,2,2,passed hearing screen at 20 dB HL,False
+sub-exp302,3,1,1,passed hearing screen at 20 dB HL,False
+sub-exp303,3,2,2,passed hearing screen at 20 dB HL,False
+sub-exp304,3,1,1,passed hearing screen at 20 dB HL,False
+sub-exp305,3,1,0,passed hearing screen at 20 dB HL,False
+sub-exp306,3,1,0,passed hearing screen at 20 dB HL,False
+sub-exp307,3,1,0,passed hearing screen at 20 dB HL,False
+sub-exp308,3,1,0,passed hearing screen at 20 dB HL,False
+sub-exp309,3,1,0,passed hearing screen at 20 dB HL,False
+sub-exp310,3,1,0,passed hearing screen at 20 dB HL,False
+sub-exp311,3,1,0,passed hearing screen at 20 dB HL,False
+sub-exp312,3,1,0,passed hearing screen at 20 dB HL,False
+sub-exp313,3,1,0,passed hearing screen at 20 dB HL,False
+sub-exp314,3,1,0,passed hearing screen at 20 dB HL,False
+sub-exp315,3,1,0,passed hearing screen at 20 dB HL,False

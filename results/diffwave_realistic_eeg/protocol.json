@@ -1,0 +1,32 @@
+{
+  "models": [
+    "unet",
+    "diffwave_m"
+  ],
+  "training_updates": 12000,
+  "training_seeds": [
+    0,
+    1
+  ],
+  "validation_subject": "sub-exp302",
+  "test_subject": "sub-exp304",
+  "guidance_grid": [
+    0,
+    0.0001,
+    0.001,
+    0.01,
+    0.03,
+    0.1,
+    0.3,
+    1,
+    3,
+    10,
+    30,
+    100
+  ],
+  "validation_draws": 4,
+  "test_draws": 8,
+  "condition": "real 4kHz-left pulse timings and native recorded pre-playback EEG",
+  "selection": "guidance selected separately per model and training seed on validation cases",
+  "limitation": "Previously used subjects; 500ms; synthetic targets, not real ABR ground truth; 1 null per split; two training seeds"
+}

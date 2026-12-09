@@ -1,0 +1,66 @@
+<!doctype html><meta charset="utf-8"><title>ABR reconstruction across EEG recordings</title><style>body{font:17px/1.6 system-ui;color:#203348;max-width:1000px;margin:50px auto;padding:0 20px}img{width:100%}td,th{text-align:left;padding:8px;border-bottom:1px solid #ddd}pre{white-space:pre-wrap}</style><h1>ABR reconstruction across EEG recordings</h1><p>Known synthetic ABRs were added to ongoing recorded EEG from six test subjects. The recordings contain their own evoked responses to unrelated stimuli. Three other recordings were used for validation. Each waveform used the same real 4 kHz-left pulse train, with 0.5 or 5 seconds of EEG.</p><img src="comparison.png"><table><tr><th>Duration</th><th>Method</th><th>Mean RMSE (µV)</th></tr><tr><td>0.5 s</td><td>Zero output</td><td>0.021558</td></tr><tr><td>0.5 s</td><td>Ridge deconvolution</td><td>0.021444</td></tr><tr><td>0.5 s</td><td>U-Net + time</td><td>0.022209</td></tr><tr><td>0.5 s</td><td>DiffWave-M</td><td>0.022316</td></tr><tr><td>0.5 s</td><td>U-Net, zero guidance</td><td>0.021565</td></tr><tr><td>0.5 s</td><td>DiffWave, zero guidance</td><td>0.021525</td></tr><tr><td>5 s</td><td>Zero output</td><td>0.021558</td></tr><tr><td>5 s</td><td>Ridge deconvolution</td><td>0.022703</td></tr><tr><td>5 s</td><td>U-Net + time</td><td>0.021460</td></tr><tr><td>5 s</td><td>DiffWave-M</td><td>0.021607</td></tr><tr><td>5 s</td><td>U-Net, zero guidance</td><td>0.021565</td></tr><tr><td>5 s</td><td>DiffWave, zero guidance</td><td>0.021525</td></tr></table><h2>Training and guidance</h2><p>DiffWave-M and U-Net with time conditioning were each trained for 12,000 updates with 20,000 synthetic ABRs and two seeds. Guidance was selected per model, seed and duration on three validation cases from 0, 0.1, 1, 3, 10 and 30. Eight sampled reconstructions were averaged for each test EEG. Ridge strength was selected on the same validation cases.</p><pre>{
+  "unet_t_0_0.5": {
+    "model": "unet_t",
+    "seed": 0,
+    "duration_s": 0.5,
+    "guidance": 3,
+    "rmse_uv": 0.017127427345873893
+  },
+  "unet_t_0_5.0": {
+    "model": "unet_t",
+    "seed": 0,
+    "duration_s": 5.0,
+    "guidance": 10,
+    "rmse_uv": 0.019077636033273813
+  },
+  "unet_t_1_0.5": {
+    "model": "unet_t",
+    "seed": 1,
+    "duration_s": 0.5,
+    "guidance": 3,
+    "rmse_uv": 0.0170762812321484
+  },
+  "unet_t_1_5.0": {
+    "model": "unet_t",
+    "seed": 1,
+    "duration_s": 5.0,
+    "guidance": 10,
+    "rmse_uv": 0.01880030286043932
+  },
+  "diffwave_m_0_0.5": {
+    "model": "diffwave_m",
+    "seed": 0,
+    "duration_s": 0.5,
+    "guidance": 3,
+    "rmse_uv": 0.016731605384036546
+  },
+  "diffwave_m_0_5.0": {
+    "model": "diffwave_m",
+    "seed": 0,
+    "duration_s": 5.0,
+    "guidance": 10,
+    "rmse_uv": 0.019312144289494192
+  },
+  "diffwave_m_1_0.5": {
+    "model": "diffwave_m",
+    "seed": 1,
+    "duration_s": 0.5,
+    "guidance": 3,
+    "rmse_uv": 0.016982136246009263
+  },
+  "diffwave_m_1_5.0": {
+    "model": "diffwave_m",
+    "seed": 1,
+    "duration_s": 5.0,
+    "guidance": 10,
+    "rmse_uv": 0.01912325415816395
+  },
+  "ridge_0.5": {
+    "strength": 1,
+    "rmse_uv": 0.020833502355687514
+  },
+  "ridge_5.0": {
+    "strength": 0.1,
+    "rmse_uv": 0.020746221173059878
+  }
+}</pre><h2>Interpretation</h2><p>The prior study used only ten 0.5-second cases from one test participant and reused one pulse segment. This run uses six test recordings and a longer window, but six participants are still a small sample. Participant identities across experiments have not been independently linked, so train/test participants may overlap. The background contains activity from its original stimulus and is not clean independent noise. The injected targets use one synthetic ABR generator and one pulse train, and there are no zero-response cases. Actual real EEG has no known ground-truth ABR in this evaluation. Results compare reconstruction under these simulation conditions and should not be read as clinical accuracy.</p><p><a href="test.csv">Per-record results</a> · <a href="validation.csv">Validation sweep</a> · <a href="protocol.json">Protocol</a></p>

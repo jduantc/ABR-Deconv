@@ -1,0 +1,25 @@
+{
+  "architecture": "unet",
+  "prediction": "v",
+  "diffusion_steps": 200,
+  "training_reference_subject": "sub-exp301",
+  "validation_subject": "sub-exp302",
+  "test_subject": "sub-exp304",
+  "updates": 20000,
+  "batch": 64,
+  "lr": 0.0002,
+  "seed": 42,
+  "training_count": 20000,
+  "guidance_grid": [
+    0,
+    0.1,
+    0.3,
+    1,
+    3,
+    6.25,
+    12
+  ],
+  "scope": "Initial single-reference-subject, single-band pilot; not the full multi-subject or multi-minute study",
+  "reference": "Unpostfiltered 4kHz left paper-style estimate, already acquisition filtered; no extra 150Hz highpass",
+  "targets": "Noisy reference estimates used as declared simulation truth. Not noise-free physiological ground truth."
+}

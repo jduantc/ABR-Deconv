@@ -1,0 +1,7 @@
+model,architecture,seed,denoising_rmse_uv,reconstruction_rmse_uv,guidance,learning_rate,updates,batch,training_minutes,source
+MLP,mlp,0,0.0047077652929390845,0.009398769460757603,6.25,0.001,12000,64,1.849026886622111,/home/leki/Caltech/Year 4/CS163/ABR-Deconv-publish/Leo/runs/arch_comparison/full/mlp/seed0/result.json
+MLP,mlp,1,0.004758731528138322,0.012464377708992962,6.25,0.001,12000,64,1.9165369669596355,/home/leki/Caltech/Year 4/CS163/ABR-Deconv-publish/Leo/runs/arch_comparison/full/mlp/seed1/result.json
+U-Net,unet,0,0.0040632037503831086,0.004983944309516482,6.25,0.001,12000,64,8.541138553619385,/home/leki/Caltech/Year 4/CS163/ABR-Deconv-publish/Leo/runs/arch_comparison/full/unet/seed0/result.json
+U-Net,unet,1,0.00405361239420596,0.00500408883623387,6.25,0.001,12000,64,7.316559950510661,/home/leki/Caltech/Year 4/CS163/ABR-Deconv-publish/Leo/runs/arch_comparison/full/unet/seed1/result.json
+DiffWave-M,diffwave_m,0,0.003942726074029393,0.004688899119746664,6.25,0.001,12000,64,33.19699751138687,/home/leki/Caltech/Year 4/CS163/ABR-Deconv-publish/Leo/runs/arch_comparison/full/diffwave_m/seed0/result.json
+DiffWave-M,diffwave_m,1,0.0039410408592664885,0.004689808897259094,6.25,0.001,12000,64,33.06452263593674,/home/leki/Caltech/Year 4/CS163/ABR-Deconv-publish/Leo/runs/arch_comparison/full/diffwave_m/seed1/result.json

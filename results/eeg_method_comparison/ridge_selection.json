@@ -1,0 +1,15 @@
+{
+  "real_single_30": 10000.0,
+  "real_joint_30": 10000.0,
+  "real_joint_colored_30": 31.622776601683793,
+  "real_single_120": 3.1622776601683795,
+  "real_joint_120": 10000.0,
+  "real_joint_colored_120": 10.0,
+  "real_single_300": 0.31622776601683794,
+  "real_joint_300": 10000.0,
+  "real_joint_colored_300": 10000.0,
+  "real_shuffle_300": 10000.0,
+  "real_single_600": 1.0,
+  "real_joint_600": 10000.0,
+  "real_joint_colored_600": 10.0
+}

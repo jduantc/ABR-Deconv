@@ -1,0 +1,52 @@
+{
+  "models": [
+    "unet_t",
+    "diffwave_m"
+  ],
+  "seeds": [
+    0,
+    1
+  ],
+  "updates": 12000,
+  "validation": [
+    "sub-exp102",
+    "sub-exp103",
+    "sub-exp104"
+  ],
+  "test": [
+    "sub-exp201",
+    "sub-exp202",
+    "sub-exp203",
+    "sub-exp204",
+    "sub-exp205",
+    "sub-exp207"
+  ],
+  "durations_s": [
+    0.5,
+    5.0
+  ],
+  "guidance_grid": [
+    0,
+    0.1,
+    1,
+    3,
+    10,
+    30
+  ],
+  "ridge_grid": [
+    1e-06,
+    1e-05,
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1,
+    10,
+    100
+  ],
+  "validation_draws": 4,
+  "test_draws": 8,
+  "noise": "real active-trial EEG with unmatched injected pulse train",
+  "target": "synthetic ABR from existing generator, one 4 kHz-left pulse train",
+  "limitations": "Subject identifiers across experiments may represent the same person. All available participants are previously used or not verified independent. Active EEG includes real evoked responses. One response band; no null targets in this run."
+}

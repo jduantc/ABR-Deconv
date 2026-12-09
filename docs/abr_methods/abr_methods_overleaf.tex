@@ -1,0 +1,177 @@
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper,left=.82in,right=.82in,top=.72in,bottom=.75in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,caption,graphicx,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={ABR denoising and reconstruction}}
+
+\definecolor{ink}{HTML}{17243A}
+\definecolor{muted}{HTML}{44556C}
+\graphicspath{{figures/}}
+\captionsetup{font=small,labelfont=bf,skip=5pt,hypcap=false}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\raggedbottom
+
+\begin{document}
+
+{\color{muted}\small CS 163 \enspace $\cdot$ \enspace ABR deconvolution}\par
+\vspace{4pt}
+{\color{ink}\LARGE\bfseries ABR denoising and reconstruction\par}
+\vspace{6pt}
+
+The simulated EEG gives us an answer we can check: we know the auditory brainstem response (ABR) that went into the trace. In the recordings, we know when the stimuli occurred and can measure the EEG. The waveform underneath is what we have to work out.
+
+\section{Denoising architectures}
+
+The denoisers take the same two inputs. One is the noisy ABR and the other is the diffusion step, encoded by 32 sine and 32 cosine features. The output in each case is a 256-sample vector. For the denoiser architecture we chose three different models: a multilayer perceptron (MLP), a U-Net, and a modified DiffWave~\cite{diffwave}. U-Net downsamples the waveform to see broader patterns, then upsamples it and uses skip connections to bring back fine details. DiffWave keeps all 256 sample positions throughout and uses dilated convolutions to connect samples that are farther apart.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{0.64\linewidth}r@{}}
+\toprule
+Model & Waveform processing & Parameters \\
+\midrule
+MLP & A projection takes the waveform and step features to 256 units. Three dense residual blocks follow. & 544,768 \\
+U-Net & Three pooling stages take the waveform from 256 positions to 32. On the way back up, the decoder takes skip connections from the encoder. & 197,313 \\
+DiffWave-M & All 256 positions stay in play through 12 gated blocks. Each block has 64 channels and a three-tap dilated convolution. & 524,609 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\includegraphics[width=.92\linewidth]{diffwave_path.pdf}
+\captionof{figure}{We kept the residual and skip connections from DiffWave~\cite{diffwave}. In DiffWave-M, the first convolution gets time from the pulse on its second channel. All 12 blocks get the diffusion step.}
+\label{fig:diffwave-path}
+\end{center}
+
+\begin{center}
+\includegraphics[width=.9\linewidth]{architecture_curves.pdf}
+\captionof{figure}{Each curve averages two seeds. Read the error in nanovolts (nV) on each panel's own vertical scale.}
+\label{fig:architectures}
+\end{center}
+
+Look at the reconstruction panel in Figure~\ref{fig:architectures}. At 12,000 updates both the U-Net and DiffWave-M were near 4.8\,nV. They ended up at 4.64 and 4.66\,nV, respectively, after 300,000 updates, while the MLP went from 9.38 to 5.23\,nV. The denoising panel puts DiffWave-M at 3.91\,nV and the U-Net at 3.92\,nV. The change in order is less interesting than how close they are. There were only two seeds.
+
+\clearpage
+\section{Diffusion training}\label{sec:diffusion}
+
+We generated 20,000 ABRs once and used them for all of the training runs. The scale factor was the standard deviation of the bank, $0.0197\,\mu\mathrm{V}$. A waveform divided by this number is $x_0$.
+
+Optimizer settings for these runs were AdamW, weight decay of zero, batches of 64, and a gradient norm limit of 1. We took the mean of $(\hat v-v_t)^2$ over the samples in a batch. For the first 500 updates we ramped up the learning rate to $10^{-3}$ and from there on it stayed flat. Validation used the exponential moving average of the weights, with update rate 0.005.
+
+At training time, $t$ is an integer drawn uniformly from 0 through 199. We take a fresh draw $\epsilon\sim\mathcal N(0,I)$ for every example. Read the signal weight $a_t=\sqrt{\bar\alpha_t}$ and the noise weight $b_t=\sqrt{1-\bar\alpha_t}$ off the cosine schedule~\cite{cosine}. Both numbers show up twice in the training pair:
+\begin{equation}
+ x_t = a_t x_0 + b_t\epsilon, \qquad v_t = a_t\epsilon-b_t x_0 .
+ \label{eq:noising}
+\end{equation}
+The denoiser sees the first member of this pair, $x_t$, along with $t$. Its prediction $\hat v$ estimates the second member. To get an estimate of the waveform in clean units, we use the identity below~\cite{velocity}.
+\begin{equation}
+ \hat v=f_\theta(x_t,t), \qquad \hat x_0 = a_t x_t-b_t\hat v .
+ \label{eq:clean}
+\end{equation}
+\begin{center}
+\includegraphics[width=\linewidth]{diffusion_noise.pdf}
+\captionof{figure}{Steps 10, 90, and 180 on a single ABR. We reuse the noise draw so the change across panels comes from the schedule.}
+\label{fig:diffusion}
+\end{center}
+
+\paragraph{Scoring denoising.} A low-noise step and a high-noise step each get one vote in this score. We denoised 1,000 validation ABRs with fixed noise draws at each of 20 steps ($0,10,\ldots,190$). We converted the estimates to voltage and computed an RMSE over the entire batch at each step, then took the mean of those 20 errors.
+
+\paragraph{Scoring reconstruction.} One reverse step of diffusion posterior sampling (DPS)~\cite{dps} gives us a proposed clean ABR via Eq.~\eqref{eq:clean}. If that were the true ABR, convolving it with the pulse train would give the EEG without background. We compute the RMS residual against the input EEG and use its gradient to adjust the sample. The reverse process starts with noise. We used guidance strength 6.25 and frozen denoiser weights for every architecture. After four draws from the same EEG, we averaged the four waveforms into $\hat h$ and compared it with the response $h$ used to make the trace.
+\[
+  \operatorname{RMSE}(\hat h,h) =
+  \sqrt{\frac{1}{256}\sum_{i=1}^{256}(\hat h_i-h_i)^2}.
+\]
+The reconstruction curves in Figure~\ref{fig:architectures} average over 16 validation ABRs and three levels of white noise.
+
+\clearpage
+\section{Synthetic data generation}
+
+The denoiser trains on clean ABRs. To test reconstruction, we generate a separate ABR, place a copy at each stimulus pulse, and add background noise to make an EEG trace. Since we know the ABR that went into the trace, we can measure how closely the recovered waveform matches it. We can also change the background and keep the target fixed.
+
+\subsection{Creating clean ABRs}
+
+The early bump and the trough move with the main peak, which sits 3 to 7\,ms after the pulse. We vary all three components in height, width, and timing. Write the time in milliseconds as $\tau$ and the Gaussian at $m$ with width $s$ as $G(\tau;m,s)=\exp[-(\tau-m)^2/(2s^2)]$. Before filtering, we add the components with their signed amplitudes:
+\begin{equation}
+ h(\tau)=A\left[
+ G(\tau;\ell,w)
+ -r_d G(\tau;\ell+\delta_d,w_d)
+ +r_e G(\tau;\ell-\delta_e,0.65w)
+ \right], \qquad \tau\geq0 .
+ \label{eq:generator}
+\end{equation}
+The main width $w$ is 0.35 to 0.9\,ms. The trough lags the peak by 1.3 to 3.2\,ms and takes 35 to 80 percent of $A$ for its coefficient magnitude. The bump leads by 1.2 to 2.4\,ms. Its coefficient can vanish.
+
+Set the prepulse samples to zero and apply an 80--1,500\,Hz Butterworth bandpass in both directions. We keep from $-5$ to $20.5$\,ms, or 256 samples at 10\,kHz. About one in ten whole waveforms are set to zero afterward for the absent-response case. In the baseline simulation, a unit of generator amplitude means $0.1\,\mu\mathrm{V}$.
+
+\begin{center}
+\includegraphics[width=\linewidth]{synthetic_abrs.pdf}
+\captionof{figure}{Examples after bandpass filtering. The dark waveform is the clean response used in Fig.~\ref{fig:diffusion}.}
+\label{fig:synthetic}
+\end{center}
+
+We looked at the training-bank choice in a separate U-Net run with attenuated background. At 60,000 updates, scaling the original bank to match a measured peak brought the error from 7.45 to 7.10\,nV. We also tried adding components to the bank, augmenting one participant's measured ABR, and mixing those two banks. These runs used one seed and one participant's waveform for calibration.
+
+\subsection{Making EEG with a known answer}
+
+Take the waveform $h$, shift a copy to each pulse in $p$, and sum the copies. Add $\eta$ for the background.
+\begin{equation}
+ y[n] = (p*h)[n] + \eta[n] .
+ \label{eq:eeg}
+\end{equation}
+For the architecture test, the pulse times were 10\,ms apart and we generated half a second of EEG. Across the three conditions, the white Gaussian background had standard deviation $0.05$, $0.20$, or $0.50\,\mu\mathrm{V}$. The answer for scoring any simulated EEG is the copy of $h$ that went into it.
+
+\clearpage
+\subsection{Recorded background in the simulator}
+
+The two simulated traces have the same ABR and the same pulse timings. What we exchanged between them was a segment from before playback in OpenNeuro ds008065~\cite{dataset} and white noise scaled to that segment's RMS. In a further fit to the trace with recorded background, we used its noise spectrum to give less weight to noisier frequencies. Both DPS and Wiener used those weights.
+
+\begin{center}
+\includegraphics[width=\linewidth]{background_benchmark.pdf}
+\captionof{figure}{Mean error across eight five-second ABR tests. The middle and right groups have identical recorded background. On the right, the residual is weighted by the noise spectrum.}
+\label{fig:background}
+\end{center}
+
+\begin{center}
+\includegraphics[width=\linewidth]{synthetic_reconstructions.pdf}
+\captionof{figure}{Two five-second reconstructions of the same test ABR at the same background RMS. The fit on the right uses the spectrum of the recorded noise.}
+\label{fig:synthetic-recon}
+\end{center}
+
+The error on recorded background was 26.0\,nV for DPS and 31.9\,nV for Wiener before weighting. After weighting it was 20.6 and 21.0\,nV, respectively. Both got about 14\,nV on white noise at that RMS. At half a second with recorded background, validation put the DPS guidance strength at zero. The recovered waveform in those runs was a draw from the prior alone.
+
+With noiseless Carney--Verhulst EEG, we got a DPS error of 1.17\,nV or 8.62\,nV depending on what counted as the answer. The smaller error uses a fixed convolution kernel fit to separate pulse trains. The larger error uses the simulator's response to an isolated pulse. A pulse in a train can evoke a different response because of the pulses before it. That makes the kernel an approximation to the train as a whole.
+
+\clearpage
+\subsection{A check on actual EEG}
+
+The real EEG test used two participants. From roughly five minutes of EEG per participant, we fit the 4\,kHz left-ear response with the other frequency band and ear combinations in the model. We made a separate least-squares reference from 100 trials. The mean distance to the reference was 12.26\,nV for DPS and 14.45\,nV for Wiener.
+
+\begin{center}
+\includegraphics[width=\linewidth]{real_reconstructions.pdf}
+\captionof{figure}{ABRs recovered from five minutes of EEG per participant. The dashed reference comes from separate trials and carries measurement noise of its own.}
+\label{fig:real-recon}
+\end{center}
+
+How much did the recovered response help on new trials? We held it fixed and used it to predict a separate set of EEG trials. Zero in the plot is the prediction error when only the other responses go into the prediction. Adding the recovered ABR raised the mean error across participants for both methods. We also redid the fits with the target pulse times shifted. Neither participant got a better held-out DPS prediction from the fit with correct pulse times than from that control.
+
+\begin{center}
+\includegraphics[width=\linewidth]{heldout_prediction.pdf}
+\captionof{figure}{Prediction gain on held-out EEG after fitting to five minutes of data. Solid bars use the original timings in the fit and outlined bars use shifted timings. Bars below zero mean the reconstructed ABR raised prediction error on the held-out trials.}
+\label{fig:heldout}
+\end{center}
+
+\begingroup
+\small
+\setlength{\parskip}{2pt}
+\begin{thebibliography}{9}
+\bibitem{diffwave} Kong et al. \href{https://openreview.net/pdf?id=a-xFK8Ymz5J}{DiffWave: A versatile diffusion model for audio synthesis}. ICLR, 2021.
+\bibitem{cosine} Nichol and Dhariwal. \href{https://arxiv.org/abs/2102.09672}{Improved denoising diffusion probabilistic models}. ICML, 2021.
+\bibitem{velocity} Salimans and Ho. \href{https://arxiv.org/abs/2202.00512}{Progressive distillation for fast sampling of diffusion models}. ICLR, 2022.
+\bibitem{dps} Chung et al. \href{https://arxiv.org/abs/2209.14687}{Diffusion posterior sampling for general noisy inverse problems}. ICLR, 2023.
+\bibitem{dataset} Polonenko and Eisenreich. \href{https://doi.org/10.1177/23312165261465722}{Optimal parameters for measuring multiband auditory brainstem responses to continuous speech}. \textit{Trends in Hearing}, 2026. Data: \href{https://openneuro.org/datasets/ds008065}{OpenNeuro ds008065}.
+\end{thebibliography}
+\endgroup
+
+\end{document}

@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>DiffWave vs U-Net</title><style>body{font:17px/1.6 system-ui;max-width:900px;margin:50px auto;color:#203348}img{width:100%}</style><h1>DiffWave vs U-Net</h1><p>U-Net mean test RMSE 0.020216 µV; DiffWave-M 0.019556 µV. Dots show training seeds.</p><img src="comparison.png"><p>Known synthetic ABRs, real 4 kHz left pulse timing, native recorded EEG background, 500 ms, 10 test cases including one null. Guidance selected per model and seed using eight validation cases. Both participants were used previously, so this is exploratory. Zero guidance ignores the EEG.</p><pre>{
+  "unet_0": {
+    "model": "unet",
+    "seed": 0,
+    "guidance": 3,
+    "rmse_uv": 0.020487385612388158
+  },
+  "unet_1": {
+    "model": "unet",
+    "seed": 1,
+    "guidance": 3,
+    "rmse_uv": 0.02116793081370503
+  },
+  "diffwave_m_0": {
+    "model": "diffwave_m",
+    "seed": 0,
+    "guidance": 3,
+    "rmse_uv": 0.02037886791774593
+  },
+  "diffwave_m_1": {
+    "model": "diffwave_m",
+    "seed": 1,
+    "guidance": 3,
+    "rmse_uv": 0.020369138819915963
+  }
+}</pre>

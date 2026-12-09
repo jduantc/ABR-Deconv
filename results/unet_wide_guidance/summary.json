@@ -1,0 +1,11 @@
+{
+  "selection": {
+    "guidance": 0,
+    "validation_rmse_uv": 0.02288340360354508
+  },
+  "test_rmse_uv": {
+    "selected": 0.018928702083478913,
+    "no_guidance": 0.018928702083478913
+  },
+  "upper_boundary_selected": false
+}

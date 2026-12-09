@@ -1,0 +1,48 @@
+{
+  "0.5": [
+    {
+      "subject": "sub-exp102",
+      "header": "/mnt/sde2/cs163/data/ds008065/sub-exp102/eeg/sub-exp102_task-phases_run-01_eeg.vhdr",
+      "start_sample": 284433,
+      "seconds": 0.5,
+      "kind": "active EEG from first trial, with unmatched stimulus"
+    },
+    {
+      "subject": "sub-exp103",
+      "header": "/mnt/sde2/cs163/data/ds008065/sub-exp103/eeg/sub-exp103_task-phases_run-01_eeg.vhdr",
+      "start_sample": 219196,
+      "seconds": 0.5,
+      "kind": "active EEG from first trial, with unmatched stimulus"
+    },
+    {
+      "subject": "sub-exp104",
+      "header": "/mnt/sde2/cs163/data/ds008065/sub-exp104/eeg/sub-exp104_task-phases_run-01_eeg.vhdr",
+      "start_sample": 120112,
+      "seconds": 0.5,
+      "kind": "active EEG from first trial, with unmatched stimulus"
+    }
+  ],
+  "5.0": [
+    {
+      "subject": "sub-exp102",
+      "header": "/mnt/sde2/cs163/data/ds008065/sub-exp102/eeg/sub-exp102_task-phases_run-01_eeg.vhdr",
+      "start_sample": 284433,
+      "seconds": 5.0,
+      "kind": "active EEG from first trial, with unmatched stimulus"
+    },
+    {
+      "subject": "sub-exp103",
+      "header": "/mnt/sde2/cs163/data/ds008065/sub-exp103/eeg/sub-exp103_task-phases_run-01_eeg.vhdr",
+      "start_sample": 219196,
+      "seconds": 5.0,
+      "kind": "active EEG from first trial, with unmatched stimulus"
+    },
+    {
+      "subject": "sub-exp104",
+      "header": "/mnt/sde2/cs163/data/ds008065/sub-exp104/eeg/sub-exp104_task-phases_run-01_eeg.vhdr",
+      "start_sample": 120112,
+      "seconds": 5.0,
+      "kind": "active EEG from first trial, with unmatched stimulus"
+    }
+  ]
+}

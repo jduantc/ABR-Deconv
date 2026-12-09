@@ -1,0 +1,90 @@
+{
+  "0.5": [
+    {
+      "subject": "sub-exp201",
+      "header": "/mnt/sde2/cs163/data/ds008065/sub-exp201/eeg/sub-exp201_task-f0s_run-01_eeg.vhdr",
+      "start_sample": 230218,
+      "seconds": 0.5,
+      "kind": "active EEG from first trial, with unmatched stimulus"
+    },
+    {
+      "subject": "sub-exp202",
+      "header": "/mnt/sde2/cs163/data/ds008065/sub-exp202/eeg/sub-exp202_task-f0s_run-01_eeg.vhdr",
+      "start_sample": 465367,
+      "seconds": 0.5,
+      "kind": "active EEG from first trial, with unmatched stimulus"
+    },
+    {
+      "subject": "sub-exp203",
+      "header": "/mnt/sde2/cs163/data/ds008065/sub-exp203/eeg/sub-exp203_task-f0s_run-01_eeg.vhdr",
+      "start_sample": 140737,
+      "seconds": 0.5,
+      "kind": "active EEG from first trial, with unmatched stimulus"
+    },
+    {
+      "subject": "sub-exp204",
+      "header": "/mnt/sde2/cs163/data/ds008065/sub-exp204/eeg/sub-exp204_task-f0s_run-01_eeg.vhdr",
+      "start_sample": 175618,
+      "seconds": 0.5,
+      "kind": "active EEG from first trial, with unmatched stimulus"
+    },
+    {
+      "subject": "sub-exp205",
+      "header": "/mnt/sde2/cs163/data/ds008065/sub-exp205/eeg/sub-exp205_task-f0s_run-01_eeg.vhdr",
+      "start_sample": 38718,
+      "seconds": 0.5,
+      "kind": "active EEG from first trial, with unmatched stimulus"
+    },
+    {
+      "subject": "sub-exp207",
+      "header": "/mnt/sde2/cs163/data/ds008065/sub-exp207/eeg/sub-exp207_task-f0s_run-01_eeg.vhdr",
+      "start_sample": 176184,
+      "seconds": 0.5,
+      "kind": "active EEG from first trial, with unmatched stimulus"
+    }
+  ],
+  "5.0": [
+    {
+      "subject": "sub-exp201",
+      "header": "/mnt/sde2/cs163/data/ds008065/sub-exp201/eeg/sub-exp201_task-f0s_run-01_eeg.vhdr",
+      "start_sample": 230218,
+      "seconds": 5.0,
+      "kind": "active EEG from first trial, with unmatched stimulus"
+    },
+    {
+      "subject": "sub-exp202",
+      "header": "/mnt/sde2/cs163/data/ds008065/sub-exp202/eeg/sub-exp202_task-f0s_run-01_eeg.vhdr",
+      "start_sample": 465367,
+      "seconds": 5.0,
+      "kind": "active EEG from first trial, with unmatched stimulus"
+    },
+    {
+      "subject": "sub-exp203",
+      "header": "/mnt/sde2/cs163/data/ds008065/sub-exp203/eeg/sub-exp203_task-f0s_run-01_eeg.vhdr",
+      "start_sample": 140737,
+      "seconds": 5.0,
+      "kind": "active EEG from first trial, with unmatched stimulus"
+    },
+    {
+      "subject": "sub-exp204",
+      "header": "/mnt/sde2/cs163/data/ds008065/sub-exp204/eeg/sub-exp204_task-f0s_run-01_eeg.vhdr",
+      "start_sample": 175618,
+      "seconds": 5.0,
+      "kind": "active EEG from first trial, with unmatched stimulus"
+    },
+    {
+      "subject": "sub-exp205",
+      "header": "/mnt/sde2/cs163/data/ds008065/sub-exp205/eeg/sub-exp205_task-f0s_run-01_eeg.vhdr",
+      "start_sample": 38718,
+      "seconds": 5.0,
+      "kind": "active EEG from first trial, with unmatched stimulus"
+    },
+    {
+      "subject": "sub-exp207",
+      "header": "/mnt/sde2/cs163/data/ds008065/sub-exp207/eeg/sub-exp207_task-f0s_run-01_eeg.vhdr",
+      "start_sample": 176184,
+      "seconds": 5.0,
+      "kind": "active EEG from first trial, with unmatched stimulus"
+    }
+  ]
+}

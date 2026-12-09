@@ -1,0 +1,24 @@
+We also tested DPS on roughly five minutes of EEG from each of two
+participants. We weighted the EEG residual by the noise spectrum and
+fit the 4\,kHz left-ear ABR alongside the other band and ear responses.
+An independent least-squares reference used 100 separate trials per
+participant. The mean waveform
+RMSE against that reference was 12.26\,nV for DPS and 14.45\,nV for Wiener.
+On a third set of EEG trials, adding either reconstructed ABR increased
+mean prediction error relative to the fit using only the other responses.
+DPS also predicted the held-out EEG better when we shifted the target
+pulse times during fitting than when we used the correct timings, although
+both fits increased error relative to the baseline
+(Fig.~\ref{fig:real-dps-heldout}). In these two participants, the closer
+waveform match did not show that DPS recovered the stimulus-locked ABR.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/heldout_prediction.pdf}
+    \caption{Held-out EEG prediction after fitting to about five minutes
+    of data per participant. Filled bars use the recorded pulse timings
+    during fitting, while outlined bars use shifted timings. Negative
+    gain means that adding the reconstructed ABR increased mean squared
+    prediction error relative to the fit using only the other responses.}
+    \label{fig:real-dps-heldout}
+\end{figure}

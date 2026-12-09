@@ -1,0 +1,30 @@
+\paragraph{How much guidance helps.}
+At each reverse step, DPS convolves the current clean ABR estimate with
+the pulse train to predict the EEG. The gradient of the RMS difference from
+the measured EEG nudges the sample. The guidance strength $\zeta$ sets the
+size of that nudge. At $\zeta=0$, the reconstruction comes from the
+learned ABR prior alone. In a separate DiffWave-M experiment using an
+RMS residual without division by the noise standard deviation, we tuned
+$\zeta$ on four simulated recordings per condition and evaluated it on
+eight different recordings (Fig.~\ref{fig:diffwave-guidance}). With
+half a second of EEG and white noise with a standard deviation of $0.2\,\mu\mathrm{V}$, validation
+selected $\zeta=6.25$. On the test set, the ABR RMSE dropped from
+21.11 to 4.15\,nV. With half a second of recorded background, validation
+selected zero guidance even after we weighted the residual by the noise
+spectrum. With five seconds of recorded background and the same type of
+weighting, $\zeta=10$ lowered the test RMSE only slightly, from 21.11 to
+20.60\,nV. Stronger guidance raised validation error in the half-second
+tests. The benefit depended on the recording condition.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/dps_guidance_sweep.pdf}
+    \caption{DiffWave-M guidance sweep on simulated EEG. Panel A shows
+    mean validation RMSE over four cases, with rings marking the selected
+    strengths. Panel B compares those strengths with zero guidance on
+    eight separate test cases per condition. In the recorded-background
+    runs, the residual was weighted by the noise spectrum. The
+    RMS-matched white noise had the same RMS as the corresponding
+    recorded background. Lower RMSE is better.}
+    \label{fig:diffwave-guidance}
+\end{figure}

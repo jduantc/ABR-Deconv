@@ -1,0 +1,26 @@
+{
+  "unet_0": {
+    "model": "unet",
+    "seed": 0,
+    "guidance": 3,
+    "rmse_uv": 0.020487385612388158
+  },
+  "unet_1": {
+    "model": "unet",
+    "seed": 1,
+    "guidance": 3,
+    "rmse_uv": 0.02116793081370503
+  },
+  "diffwave_m_0": {
+    "model": "diffwave_m",
+    "seed": 0,
+    "guidance": 3,
+    "rmse_uv": 0.02037886791774593
+  },
+  "diffwave_m_1": {
+    "model": "diffwave_m",
+    "seed": 1,
+    "guidance": 3,
+    "rmse_uv": 0.020369138819915963
+  }
+}

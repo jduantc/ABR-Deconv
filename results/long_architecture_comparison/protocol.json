@@ -1,0 +1,36 @@
+{
+  "models": [
+    "mlp",
+    "unet",
+    "diffwave_m"
+  ],
+  "training_seeds": [
+    0,
+    1
+  ],
+  "train_count": 20000,
+  "checkpoints": [
+    12000,
+    25000,
+    50000,
+    100000
+  ],
+  "batch": 64,
+  "learning_rate": 0.001,
+  "warmup_updates": 500,
+  "ema_update_rate": 0.005,
+  "weight_decay": 0,
+  "diffusion_steps": 200,
+  "prediction": "v",
+  "guidance": 6.25,
+  "reconstruction_validation_abrs": 16,
+  "reconstruction_draws": 4,
+  "denoising_validation_abrs": 1000,
+  "selection": "none across checkpoints",
+  "noise_uv": [
+    0.05,
+    0.2,
+    0.5
+  ],
+  "note": "New training from scratch. Existing EMA-only checkpoints do not include optimizer state. Reconstruction is validation RMSE on simulated EEG, not held-out test performance."
+}

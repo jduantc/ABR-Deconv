@@ -1,0 +1,7 @@
+{
+  "A_current": "/mnt/sde2/cs163/abr_dataset_study/A_current.npz",
+  "B_calibrated": "/mnt/sde2/cs163/abr_dataset_study/B_calibrated.npz",
+  "C_richer": "/mnt/sde2/cs163/abr_dataset_study/C_richer.npz",
+  "D_templates": "/mnt/sde2/cs163/abr_dataset_study/D_templates.npz",
+  "E_mixed": "/mnt/sde2/cs163/abr_dataset_study/E_mixed.npz"
+}

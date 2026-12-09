@@ -1,0 +1,23 @@
+{
+  "architecture": "unet",
+  "prediction": "v",
+  "diffusion_steps": 200,
+  "steps": 60000,
+  "batch": 256,
+  "lr": 0.0002,
+  "ema": 0.005,
+  "waveforms_per_dataset": 100000,
+  "seed": 42,
+  "scale": 0.013667959237501102,
+  "checkpoint_steps": [
+    1000,
+    2000,
+    5000,
+    10000,
+    20000,
+    40000,
+    60000
+  ],
+  "training_reference_subject": "sub-exp301",
+  "samples_seen": 15360000
+}
