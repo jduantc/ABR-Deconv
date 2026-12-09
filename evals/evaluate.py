@@ -1,6 +1,9 @@
 """Evaluate unguided ABR diffusion draws with MMD, waveform summaries, and
 nearest-training RMSE for generated and held-out waveforms.
 
+Uses checkpoint from checkpoints/unet.pt and saves/loads draws from 
+../abr_prior_samples.npy. Can change path with "checkpoint_path" variable
+
 Run from ABR-Deconv:
     python -m evals.evaluate                           # Evaluate saved draws.
     python -m evals.evaluate --new-samples 128 --save  # Generate and save draws.
@@ -40,7 +43,8 @@ def main():
     # generate samples from the trained model (or load previously saved samples)
     if args.new_samples is not None:
         device = "cuda" if torch.cuda.is_available() else "cpu"
-        network, model, scale = load("checkpoints/unet.pt", device)
+        checkpoint_path = "checkpoints/unet.pt"
+        network, model, scale = load(checkpoint_path, device)
 
         # generate unguided samples from the model
         samples = dps(
