@@ -1,6 +1,4 @@
-# ABR forward operator for InverseBench DAPS
-# Interface based on InverseBench inverse_problems/base.py
-# Uses the existing ABR-Deconv convolution model
+"""Stimulus convolution and squared-residual gradient for ABR recovery."""
 
 import torch
 

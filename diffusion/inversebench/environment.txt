@@ -1,0 +1,16 @@
+Cleanup environment (not a historical lockfile)
+Python: 3.12.10
+numpy: 2.5.5
+scipy: 1.18.1
+pandas: 3.1.2
+matplotlib: 3.11.2
+tqdm: 4.70.1
+nbclient: not installed
+nbformat: not installed
+ipykernel: 7.4.0
+mne: not installed
+h5io: not installed
+h5py: not installed
+torch: 2.9.1+cu128
+Checkpoint: unet_step140000.pt
+SHA256: 776190cee3763a8065ab270360b3442514aac778048481481507f71585a61132

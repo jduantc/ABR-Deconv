@@ -1,10 +1,7 @@
-# ABR adaptation for InverseBench DAPS
-# InverseBench: https://github.com/devzhk/InverseBench
-# Commit: 1db5932bc2995504491663d1e2c498e7317c5404
-# Reuses the team's existing diffusion schedule and denoiser
+"""Connect the ABR denoiser to InverseBench's additive-noise sampler."""
 
 import torch
-from diffusion.schedule import schedule, predict_clean
+from diffusion.schedule import schedule
 
 
 class ABRDiffusionAdapter(torch.nn.Module):
