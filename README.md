@@ -35,7 +35,6 @@ Everything is run from the repository root, for example `python -m diffusion.dps
 | `evals/` | MMD, peak and latency summaries |
 | `data_analysis/` | Notebook for the EEG background noise analysis |
 | `baseline/peaky_octave_bands.py` | Checks whether peaky speech changes octave-band energies |
-| `Leo/` | Synthetic ABR generation, the first denoiser and DPS loop, with its own README |
 
 ## Running the diffusion experiments
 
