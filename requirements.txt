@@ -3,6 +3,7 @@ mne>=1.7,<2
 scipy
 pandas
 torch
+geomloss
 matplotlib
 h5py
 h5io

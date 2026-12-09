@@ -5,6 +5,8 @@ wandb/
 figs/*.png
 *.pt
 *.mp3
+checkpoints/
+
 /diffusion/inversebench/results/
 /data_analysis/noise_results/
 /deconv/naive_results/
